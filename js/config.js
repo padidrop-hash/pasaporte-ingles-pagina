@@ -3,12 +3,12 @@
 export const CONFIG = {
   // Completo US$ 6,90 (20 aventuras + 4 bônus) e "Solo las aventuras" US$ 4,90. Bumps no checkout (?checkoutMode=10).
   checkout: {
-    completo: "{{PENDIENTE:checkout_completo}}",
-    basico: "{{PENDIENTE:checkout_basico}}",
+    completo: "https://pay.hotmart.com/R108899732E?checkoutMode=10",
+    basico: "https://pay.hotmart.com/R108899732E?off=oju3hx0u&checkoutMode=10",
   },
   precios: { completo: 6.9, basico: 4.9 },
   moneda: "USD",
-  pixelId: "{{PENDIENTE:pixel_id}}",
+  pixelId: "2388114511952150",
   // Servidor de eventos na VPS (API de Conversões). Vazio = só o pixel do navegador.
   eventos: "",
   dominio: "pasaporte.vbuenos.com",
