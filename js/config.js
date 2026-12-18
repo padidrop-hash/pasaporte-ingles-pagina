@@ -10,6 +10,9 @@ export const CONFIG = {
   },
   precios: { completo: 6.9, basico: 4.9, salida: 3.9 },
   moneda: "USD",
+  // Pesos por dólar no checkout da Hotmart visto da Argentina (17/12: Completo US$ 6,90 = ARS 13.157).
+  // Atualizar de vez em quando: a página mostra "≈ ARS ..." ao lado do dólar.
+  pesosPorDolar: 1907,
   pixelId: "2388114511952150",
   // Servidor de eventos na VPS (API de Conversões). Vazio = só o pixel do navegador.
   eventos: "",

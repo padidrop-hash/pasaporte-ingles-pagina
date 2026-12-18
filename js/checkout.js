@@ -31,3 +31,11 @@ export function urlCheckout(base, busquedaPagina) {
 export function formatearPrecio(n) {
   return "US$\u00a0" + Number(n).toFixed(2).replace(".", ",");
 }
+
+// Valor aproximado em pesos argentinos, arredondado para centenas: "≈ ARS 13.200".
+// O câmbio vem do checkout da Hotmart visto da Argentina (CONFIG.pesosPorDolar).
+export function formatearPesos(n, cambio) {
+  if (!(cambio > 0)) return "";
+  const pesos = Math.round((Number(n) * cambio) / 100) * 100;
+  return "≈\u00a0ARS\u00a0" + String(pesos).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}

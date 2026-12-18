@@ -1,6 +1,6 @@
 // Liga a página: preços, checkout com UTMs, cookies + pixel e os botões de áudio.
 import { CONFIG } from "./config.js";
-import { urlCheckout, formatearPrecio } from "./checkout.js";
+import { urlCheckout, formatearPrecio, formatearPesos } from "./checkout.js";
 import { crearEstadoConsentimiento } from "./consentimiento.js";
 import { crearPixel, inyectarScriptFbq } from "./pixel.js";
 import { idsMeta, crearEnviador } from "./servidor.js";
@@ -23,6 +23,11 @@ const consentimiento = crearEstadoConsentimiento(obtenerStorage());
 for (const el of $$("[data-precio]")) {
   const plan = el.dataset.precio;
   if (plan in CONFIG.precios) el.textContent = formatearPrecio(CONFIG.precios[plan]);
+}
+for (const el of $$("[data-pesos]")) {
+  const plan = el.dataset.pesos;
+  const texto = plan in CONFIG.precios ? formatearPesos(CONFIG.precios[plan], CONFIG.pesosPorDolar) : "";
+  if (texto) el.textContent = texto;
 }
 
 let pixel = { activo: false, track() {} };
