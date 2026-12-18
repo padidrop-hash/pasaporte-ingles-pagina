@@ -6,6 +6,7 @@ import { crearPixel, inyectarScriptFbq } from "./pixel.js";
 import { idsMeta, crearEnviador } from "./servidor.js";
 import { activarClarity, inyectarScriptClarity } from "./clarity.js";
 import { iniciarAudios } from "./audio.js";
+import { instalarSalida } from "./salida.js";
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
@@ -93,4 +94,41 @@ const fija = $(".fija");
 const oferta = $("#oferta");
 if (fija && oferta && "IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => fija.classList.toggle("fija--oculta", e.isIntersecting)).observe(oferta);
+}
+
+// Back redirect: 1ª tentativa de voltar mostra um aviso ("precio" se a pessoa viu os planos ou clicou comprar).
+const salida = $("#salida");
+const planes = $(".planes");
+let vioPlanes = false;
+if (planes && "IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) vioPlanes = true; }).observe(planes);
+}
+for (const a of $$("[data-checkout]")) a.addEventListener("click", () => { vioPlanes = true; });
+// O Chrome pula, no "voltar", entradas criadas antes de a pessoa tocar na página: só arma depois do 1º toque.
+function armarSalida() {
+  let sesion = null;
+  try { sesion = window.sessionStorage; } catch { /* Safari privado */ }
+  instalarSalida({
+    history: window.history,
+    storage: sesion,
+    escutar: (f) => window.addEventListener("popstate", f),
+    vioPrecio: () => vioPlanes,
+    mostrar: (variante) => {
+      for (const caja of $$("[data-salida-variante]", salida)) caja.hidden = caja.dataset.salidaVariante !== variante;
+      salida.setAttribute("aria-labelledby", `salida-titulo-${variante}`);
+      salida.showModal();
+    },
+  });
+}
+if (salida && typeof salida.showModal === "function") {
+  const eventos = ["pointerup", "keydown"];
+  const primeiroToque = () => {
+    for (const ev of eventos) window.removeEventListener(ev, primeiroToque, true);
+    armarSalida();
+  };
+  for (const ev of eventos) window.addEventListener(ev, primeiroToque, true);
+  for (const b of $$("[data-salida-cerrar]", salida)) b.addEventListener("click", () => salida.close());
+  for (const b of $$("[data-salida-salir]", salida)) {
+    b.addEventListener("click", () => { salida.close(); window.history.back(); });
+  }
 }

@@ -5,8 +5,10 @@ export const CONFIG = {
   checkout: {
     completo: "https://pay.hotmart.com/R108899732E?checkoutMode=10",
     basico: "https://pay.hotmart.com/R108899732E?off=oju3hx0u&checkoutMode=10",
+    // Só no back redirect (js/salida.js), para quem viu o preço e foi embora: "Solo las aventuras" a US$ 3,90.
+    salida: "https://pay.hotmart.com/R108899732E?off=8ibzjb67&checkoutMode=10",
   },
-  precios: { completo: 6.9, basico: 4.9 },
+  precios: { completo: 6.9, basico: 4.9, salida: 3.9 },
   moneda: "USD",
   pixelId: "2388114511952150",
   // Servidor de eventos na VPS (API de Conversões). Vazio = só o pixel do navegador.

@@ -268,6 +268,25 @@
   <nav aria-label="Información legal"><a href="legal/aviso-legal.html">Aviso legal</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a><button type="button" class="enlace" data-abrir-cookies>Configurar cookies</button></nav>
 </footer>
 
+<!-- Back redirect (js/salida.js): aparece na 1ª vez que a pessoa aperta "voltar"; a 2ª volta sai. -->
+<dialog class="salida" id="salida" aria-labelledby="salida-titulo-antes">
+  <div class="salida__caja" data-salida-variante="antes" hidden>
+    <p class="salida__k">Antes de irte</p>
+    <h2 id="salida-titulo-antes">Llévate el Día 1 <mark>gratis</mark>.</h2>
+    <p>Imprímelo hoy y mira si a tu hijo le gusta. Sin registro.</p>
+    <a class="boton boton--grande" data-salida-cerrar href="#muestra">Quiero el Día 1 gratis</a>
+    <button type="button" class="enlace" data-salida-salir>No, gracias. Salir</button>
+  </div>
+  <div class="salida__caja" data-salida-variante="precio" hidden>
+    <p class="salida__k">Antes de irte</p>
+    <h2 id="salida-titulo-precio">¿Te frena <mark>el precio</mark>?</h2>
+    <p>Las 20 aventuras para colorear con sus audios, sin los bonos, por <strong data-precio="salida">US$ 3,90</strong>.</p>
+    <p class="salida__letra">Pago único en pesos · al pagar se suman los impuestos de Argentina (IVA e IIBB) · garantía de 7 días</p>
+    <a class="boton boton--grande" data-checkout data-plan="salida" href="#oferta">Quiero las 20 aventuras</a>
+    <button type="button" class="enlace" data-salida-salir>No, gracias. Salir</button>
+  </div>
+</dialog>
+
 <div class="cookies" id="cookies" hidden role="dialog" aria-label="Cookies">
   <p>Usamos cookies de medición (Meta) solo si aceptas. <a href="legal/cookies.html">Más información</a></p>
   <div><button type="button" class="boton boton--sec" data-cookies="rechazado">Rechazar</button><button type="button" class="boton" data-cookies="aceptado">Aceptar</button></div>
