@@ -181,8 +181,14 @@
 <section class="oferta" id="oferta">
   <h2>Elegí tu Pasaporte. Un solo pago.</h2>
   <p class="oferta__sub">Te llega al mail y lo imprimís hoy, las veces que quieras: hermanos y primos también.</p>
+  <nav class="atajo" aria-label="Los 3 planes">
+    <p class="atajo__titulo">3 planes, desde <span data-precio="basico">US$ 3,90</span></p>
+    <a href="#plan-todo">Todo incluido <b data-precio="todo">US$ 9,90</b></a>
+    <a href="#plan-completo">Completo <b data-precio="completo">US$ 5,90</b></a>
+    <a href="#plan-basico">Solo las aventuras <b data-precio="basico">US$ 3,90</b></a>
+  </nav>
   <div class="planes">
-    <article class="plan plan--destacado">
+    <article class="plan plan--destacado" id="plan-todo">
       <p class="plan__etiqueta">El que más conviene</p>
       <h3>Todo incluido</h3>
       <p class="plan__precio" data-precio="todo">US$ 9,90</p>
@@ -199,7 +205,7 @@
       <p class="plan__suma">El Completo + estos 4 sueltos suman <b data-suma>US$ 24,50</b>.</p>
       <a class="boton boton--grande" data-checkout data-plan="todo" href="#oferta">Quiero todo incluido</a>
     </article>
-    <article class="plan">
+    <article class="plan" id="plan-completo">
       <h3>Completo</h3>
       <p class="plan__precio" data-precio="completo">US$ 5,90</p>
       <p class="plan__total"><span data-total="completo">unos&nbsp;$&nbsp;14.000</span> en total, con impuestos</p>
@@ -219,7 +225,7 @@
       <p class="plan__suma">Unos $ 700 por día de inglés.</p>
       <a class="boton boton--sec" data-checkout data-plan="completo" href="#oferta">Quiero el Completo</a>
     </article>
-    <article class="plan">
+    <article class="plan" id="plan-basico">
       <h3>Solo las aventuras</h3>
       <p class="plan__precio" data-precio="basico">US$ 3,90</p>
       <p class="plan__total"><span data-total="basico">unos&nbsp;$&nbsp;9.200</span> en total, con impuestos</p>
