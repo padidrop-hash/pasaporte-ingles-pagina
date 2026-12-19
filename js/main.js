@@ -24,8 +24,9 @@ for (const el of $$("[data-extra]")) {
   const item = el.dataset.extra;
   if (item in CONFIG.extras) el.textContent = formatearPrecio(CONFIG.extras[item]);
 }
-for (const el of $$("[data-suma]")) {
-  el.textContent = formatearPrecio(CONFIG.precios.completo + Object.values(CONFIG.extras).reduce((a, b) => a + b, 0));
+for (const el of $$("[data-ahorro]")) {
+  const separado = CONFIG.precios.completo + Object.values(CONFIG.extras).reduce((a, b) => a + b, 0);
+  el.textContent = formatearPrecio(Math.round((separado - CONFIG.precios.todo) * 100) / 100);
 }
 
 let pixel = { activo: false, track() {} };
