@@ -1,8 +1,8 @@
-// Microsoft Clarity (mapas de calor e gravações de sessão): só carrega com "aceptado" e um id real.
+// Microsoft Clarity (mapas de calor e gravações de sessão): carrega sempre que houver um id real.
 const ID_VALIDO = /^[a-z0-9]{6,20}$/i;
 
-export function activarClarity({ id, consentimiento, inyectar }) {
-  if (consentimiento !== "aceptado" || typeof id !== "string" || !ID_VALIDO.test(id)) return false;
+export function activarClarity({ id, inyectar }) {
+  if (typeof id !== "string" || !ID_VALIDO.test(id)) return false;
   if (typeof inyectar !== "function") return false;
   inyectar(id);
   return true;

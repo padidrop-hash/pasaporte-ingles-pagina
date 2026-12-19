@@ -1,7 +1,8 @@
-// O pixel do Meta só existe com consentimento "aceptado" e um id real.
-export function crearPixel({ id, consentimiento, inyectarScript, nuevoId = idAleatorio, enviarServidor = null }) {
+// O pixel do Meta liga sempre que houver um id real. A oferta roda só na Argentina,
+// onde não se pergunta sobre cookies (decisão do dono, 19/12/2026).
+export function crearPixel({ id, inyectarScript, nuevoId = idAleatorio, enviarServidor = null }) {
   const valido = typeof id === "string" && id !== "" && !id.startsWith("{{PENDIENTE");
-  if (consentimiento !== "aceptado" || !valido || typeof inyectarScript !== "function") {
+  if (!valido || typeof inyectarScript !== "function") {
     return { activo: false, track() {} };
   }
   const fbq = inyectarScript(id);
@@ -28,7 +29,7 @@ function idAleatorio() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
 }
 
-// Snippet padrão do Meta, só chamado por crearPixel depois do consentimento.
+// Snippet padrão do Meta, chamado por crearPixel.
 export function inyectarScriptFbq(id, win = window, doc = document) {
   if (!win.fbq) {
     const n = (win.fbq = function () {

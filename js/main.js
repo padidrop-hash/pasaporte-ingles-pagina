@@ -1,7 +1,6 @@
-// Liga a página: preços, checkout com UTMs, cookies + pixel e os botões de áudio.
+// Liga a página: preços, checkout com UTMs, pixel (sempre ligado) e os botões de áudio.
 import { CONFIG } from "./config.js";
 import { urlCheckout, formatearPrecio, formatearTotal } from "./checkout.js";
-import { crearEstadoConsentimiento } from "./consentimiento.js";
 import { crearPixel, inyectarScriptFbq } from "./pixel.js";
 import { idsMeta, crearEnviador } from "./servidor.js";
 import { activarClarity, inyectarScriptClarity } from "./clarity.js";
@@ -11,14 +10,6 @@ import { instalarSalida, salidaConPrecio } from "./salida.js";
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
 
-function obtenerStorage() {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-}
-const consentimiento = crearEstadoConsentimiento(obtenerStorage());
 
 for (const el of $$("[data-precio]")) {
   const plan = el.dataset.precio;
@@ -52,10 +43,10 @@ function prepararIdsMeta() {
   }
 }
 function activarMedicion() {
-  if (consentimiento.valor === "aceptado") prepararIdsMeta();
+  // Argentina: sem aviso de cookies, a página mede sempre (decisão do dono, 19/12/2026).
+  prepararIdsMeta();
   pixel = crearPixel({
     id: CONFIG.pixelId,
-    consentimiento: consentimiento.valor,
     inyectarScript: (id) => inyectarScriptFbq(id),
     enviarServidor: crearEnviador({
       endpoint: CONFIG.eventos,
@@ -65,7 +56,7 @@ function activarMedicion() {
   });
   pixel.track("PageView");
   pixel.track("ViewContent", { content_name: "Pasaporte al Ingles", currency: CONFIG.moneda, value: CONFIG.precios.completo });
-  activarClarity({ id: CONFIG.clarityId, consentimiento: consentimiento.valor, inyectar: (id) => inyectarScriptClarity(id) });
+  activarClarity({ id: CONFIG.clarityId, inyectar: (id) => inyectarScriptClarity(id) });
 }
 activarMedicion();
 
@@ -84,21 +75,6 @@ for (const a of $$("[data-muestra]")) {
   a.addEventListener("click", () => pixel.track("Lead", { content_name: "Dia 1 gratis" }));
 }
 
-const banner = $("#cookies");
-if (banner) {
-  if (consentimiento.valor === null) banner.hidden = false;
-  for (const b of $$("[data-cookies]", banner)) {
-    b.addEventListener("click", () => {
-      const valor = b.dataset.cookies;
-      const estabaActivo = pixel.activo;
-      consentimiento.elegir(valor);
-      banner.hidden = true;
-      if (valor === "aceptado" && !estabaActivo) activarMedicion();
-      if (valor === "rechazado" && estabaActivo) location.reload();
-    });
-  }
-  for (const b of $$("[data-abrir-cookies]")) b.addEventListener("click", () => { banner.hidden = false; });
-}
 
 iniciarAudios(document, () => new Audio());
 

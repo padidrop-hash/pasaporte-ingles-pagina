@@ -278,14 +278,11 @@ section > * { max-width: var(--ancho); margin-left: auto; margin-right: auto; mi
 .fija--oculta { transform: translateY(140%); opacity: 0; pointer-events: none; }
 @media (min-width: 900px) { .fija { display: none; } body { padding-bottom: 0; } }
 
-/* Rodapé e cookies */
+/* Rodapé */
 .pie { padding: 36px var(--margen) 48px; text-align: center; font-size: .85rem; color: var(--tinta-suave); border-top: 1px solid var(--linea); }
 .pie p { margin: 0 0 6px; }
 .pie nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 14px; }
 .pie nav a, .pie nav .enlace { color: var(--tinta-suave); font-size: .85rem; }
-.cookies { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; max-width: 560px; margin: 0 auto;
-  background: var(--papel); border: 2px solid var(--tinta); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 40px -10px rgba(31, 42, 68, .45); font-size: .92rem; }
-.cookies[hidden] { display: none; }
 
 /* Back redirect (js/salida.js) */
 .salida { width: min(420px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 3px solid var(--tinta); border-radius: 22px; background: var(--papel); color: var(--tinta); }
@@ -297,9 +294,6 @@ section > * { max-width: var(--ancho); margin-left: auto; margin-right: auto; mi
 .salida p { margin: 0; }
 .salida__k { font: 700 .9rem var(--cuerpo); color: var(--cielo-osc); }
 .salida__letra { font-size: .85rem; color: var(--tinta-suave); }
-.cookies p { margin: 0 0 12px; }
-.cookies div { display: flex; gap: 10px; justify-content: flex-end; }
-.cookies .boton { padding: 10px 18px; font-size: .95rem; box-shadow: 0 3px 0 var(--tinta); }
 
 /* Páginas legais */
 .legal { max-width: 760px; margin: 0 auto; padding: 40px var(--margen) 60px; }
