@@ -24,6 +24,9 @@ for (const el of $$("[data-extra]")) {
   const item = el.dataset.extra;
   if (item in CONFIG.extras) el.textContent = formatearPrecio(CONFIG.extras[item]);
 }
+for (const el of $$("[data-diferencia]")) {
+  el.textContent = formatearPrecio(Math.round((CONFIG.precios.completo - CONFIG.precios.basico) * 100) / 100);
+}
 for (const el of $$("[data-ahorro]")) {
   const separado = CONFIG.precios.completo + Object.values(CONFIG.extras).reduce((a, b) => a + b, 0);
   el.textContent = formatearPrecio(Math.round((separado - CONFIG.precios.todo) * 100) / 100);
