@@ -1,6 +1,6 @@
 // Liga a página: preços, checkout com UTMs, cookies + pixel e os botões de áudio.
 import { CONFIG } from "./config.js";
-import { urlCheckout, formatearPrecio, formatearPesos } from "./checkout.js";
+import { urlCheckout, formatearPrecio, formatearTotal } from "./checkout.js";
 import { crearEstadoConsentimiento } from "./consentimiento.js";
 import { crearPixel, inyectarScriptFbq } from "./pixel.js";
 import { idsMeta, crearEnviador } from "./servidor.js";
@@ -24,10 +24,17 @@ for (const el of $$("[data-precio]")) {
   const plan = el.dataset.precio;
   if (plan in CONFIG.precios) el.textContent = formatearPrecio(CONFIG.precios[plan]);
 }
-for (const el of $$("[data-pesos]")) {
-  const plan = el.dataset.pesos;
-  const texto = plan in CONFIG.precios ? formatearPesos(CONFIG.precios[plan], CONFIG.pesosPorDolar) : "";
+for (const el of $$("[data-total]")) {
+  const plan = el.dataset.total;
+  const texto = plan in CONFIG.precios ? formatearTotal(CONFIG.precios[plan], CONFIG.pesosPorDolar, CONFIG.impuestosAR) : "";
   if (texto) el.textContent = texto;
+}
+for (const el of $$("[data-extra]")) {
+  const item = el.dataset.extra;
+  if (item in CONFIG.extras) el.textContent = formatearPrecio(CONFIG.extras[item]);
+}
+for (const el of $$("[data-suma]")) {
+  el.textContent = formatearPrecio(CONFIG.precios.completo + Object.values(CONFIG.extras).reduce((a, b) => a + b, 0));
 }
 
 let pixel = { activo: false, track() {} };

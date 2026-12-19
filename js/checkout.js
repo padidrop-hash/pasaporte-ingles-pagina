@@ -32,7 +32,14 @@ export function formatearPrecio(n) {
   return "US$\u00a0" + Number(n).toFixed(2).replace(".", ",");
 }
 
-// Valor aproximado em pesos argentinos, arredondado para centenas: "≈ ARS 11.300".
+// Total aproximado em pesos argentinos, já com os impostos, arredondado para centenas: "unos $ 14.000".
+export function formatearTotal(n, cambio, impuesto) {
+  if (!(cambio > 0) || !(impuesto >= 0)) return "";
+  const pesos = Math.round((Number(n) * cambio * (1 + impuesto)) / 100) * 100;
+  return "unos\u00a0$\u00a0" + String(pesos).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+// Valor aproximado em pesos argentinos, sem impostos, arredondado para centenas: "≈ ARS 11.300".
 // O câmbio vem do checkout da Hotmart visto da Argentina (CONFIG.pesosPorDolar).
 export function formatearPesos(n, cambio) {
   if (!(cambio > 0)) return "";
