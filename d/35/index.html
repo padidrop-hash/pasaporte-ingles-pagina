@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Día 35 · La música · Pasaporte al Inglés</title>
+<meta name="theme-color" content="#fffdf7">
+<link rel="preload" href="../../fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/estilo.css">
+</head>
+<body class="dia-audio">
+<main class="mini">
+  <p class="mini__marca">Pasaporte <span>al Inglés</span></p>
+  <h1><span class="mini__dia">Día 35 · La música</span> La banda de Leo</h1>
+  <img class="mini__escena" src="../../img/escenas/dia35.webp" width="640" height="453" alt="">
+  <button type="button" class="boton boton--grande mini__play" data-audio="../../audio/dia35.mp3">▶ Escuchar el día completo</button>
+  <p class="mini__ayuda">Cada palabra suena dos veces, con una pausa para repetir. Después, la frase del día.</p>
+  <h2>Tocá una palabra</h2>
+  <div class="palabras" data-base="../../audio/palabras/">
+      <button type="button" class="palabra" data-palabra="guitar"><b>guitar</b><span>guitarra · se dice <i>guitár</i></span></button>
+      <button type="button" class="palabra" data-palabra="piano"><b>piano</b><span>piano · se dice <i>piánou</i></span></button>
+      <button type="button" class="palabra" data-palabra="drum"><b>drum</b><span>tambor · se dice <i>dram</i></span></button>
+      <button type="button" class="palabra" data-palabra="violin"><b>violin</b><span>violín · se dice <i>vaiolín</i></span></button>
+      <button type="button" class="palabra" data-palabra="song"><b>song</b><span>canción · se dice <i>song</i></span></button>
+      <button type="button" class="palabra" data-palabra="microphone"><b>microphone</b><span>micrófono · se dice <i>máicrofoun</i></span></button>
+  </div>
+  <div class="mini__frase">
+    <p class="mini__frase-en">Let's sing a song!</p>
+    <p>¡Cantemos una canción!</p>
+  </div>
+  <nav class="mini__nav" aria-label="Días"><a href="../34/">← Día 34</a><a href="../../">Inicio</a><a href="../36/">Día 36 →</a></nav>
+  <p class="mini__pie">Voces sintéticas. Pasaporte al Inglés · uso personal y en el aula.</p>
+</main>
+<script type="module">
+  import { iniciarAudios } from "../../js/audio.js";
+  iniciarAudios(document, () => new Audio());
+</script>
+</body>
+</html>

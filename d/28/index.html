@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Día 28 · La cocina de la abuela · Pasaporte al Inglés</title>
+<meta name="theme-color" content="#fffdf7">
+<link rel="preload" href="../../fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/estilo.css">
+</head>
+<body class="dia-audio">
+<main class="mini">
+  <p class="mini__marca">Pasaporte <span>al Inglés</span></p>
+  <h1><span class="mini__dia">Día 28 · La cocina de la abuela</span> Una torta con la abuela</h1>
+  <img class="mini__escena" src="../../img/escenas/dia28.webp" width="640" height="453" alt="">
+  <button type="button" class="boton boton--grande mini__play" data-audio="../../audio/dia28.mp3">▶ Escuchar el día completo</button>
+  <p class="mini__ayuda">Cada palabra suena dos veces, con una pausa para repetir. Después, la frase del día.</p>
+  <h2>Tocá una palabra</h2>
+  <div class="palabras" data-base="../../audio/palabras/">
+      <button type="button" class="palabra" data-palabra="grandma"><b>grandma</b><span>abuela · se dice <i>gránma</i></span></button>
+      <button type="button" class="palabra" data-palabra="bowl"><b>bowl</b><span>bol · se dice <i>bóul</i></span></button>
+      <button type="button" class="palabra" data-palabra="sugar"><b>sugar</b><span>azúcar · se dice <i>shúgar</i></span></button>
+      <button type="button" class="palabra" data-palabra="butter"><b>butter</b><span>manteca · se dice <i>báter</i></span></button>
+      <button type="button" class="palabra" data-palabra="spoon"><b>spoon</b><span>cuchara · se dice <i>spun</i></span></button>
+      <button type="button" class="palabra" data-palabra="oven"><b>oven</b><span>horno · se dice <i>óven</i></span></button>
+  </div>
+  <div class="mini__frase">
+    <p class="mini__frase-en">Grandma and Leo bake together.</p>
+    <p>La abuela y Leo cocinan juntos.</p>
+  </div>
+  <nav class="mini__nav" aria-label="Días"><a href="../27/">← Día 27</a><a href="../../">Inicio</a><a href="../29/">Día 29 →</a></nav>
+  <p class="mini__pie">Voces sintéticas. Pasaporte al Inglés · uso personal y en el aula.</p>
+</main>
+<script type="module">
+  import { iniciarAudios } from "../../js/audio.js";
+  iniciarAudios(document, () => new Audio());
+</script>
+</body>
+</html>
