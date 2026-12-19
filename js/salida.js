@@ -4,6 +4,11 @@
 // voltar de um link interno (#oferta) cai na "tope" e não conta.
 const CHAVE = "pi_salida";
 
+// A versão de preço só faz sentido se a saída for mais barata que o Solo; senão seria desconto falso.
+export function salidaConPrecio(precios) {
+  return precios.salida > 0 && precios.salida < precios.basico;
+}
+
 export function varianteSalida(vioPrecio) {
   return vioPrecio ? "precio" : "antes";
 }

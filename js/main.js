@@ -6,7 +6,7 @@ import { crearPixel, inyectarScriptFbq } from "./pixel.js";
 import { idsMeta, crearEnviador } from "./servidor.js";
 import { activarClarity, inyectarScriptClarity } from "./clarity.js";
 import { iniciarAudios } from "./audio.js";
-import { instalarSalida } from "./salida.js";
+import { instalarSalida, salidaConPrecio } from "./salida.js";
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
@@ -117,7 +117,7 @@ function armarSalida() {
     history: window.history,
     storage: sesion,
     escutar: (f) => window.addEventListener("popstate", f),
-    vioPrecio: () => vioPlanes,
+    vioPrecio: () => vioPlanes && salidaConPrecio(CONFIG.precios),
     mostrar: (variante) => {
       for (const caja of $$("[data-salida-variante]", salida)) caja.hidden = caja.dataset.salidaVariante !== variante;
       salida.setAttribute("aria-labelledby", `salida-titulo-${variante}`);

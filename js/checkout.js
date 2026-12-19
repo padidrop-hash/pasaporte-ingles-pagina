@@ -27,12 +27,12 @@ export function urlCheckout(base, busquedaPagina) {
   return cambiado ? url.toString() : base;
 }
 
-// Preço em dólar no formato latino: "US$ 6,90". A Hotmart cobra na moeda do país do comprador.
+// Preço em dólar no formato latino: "US$ 5,90". A Hotmart cobra na moeda do país do comprador.
 export function formatearPrecio(n) {
   return "US$\u00a0" + Number(n).toFixed(2).replace(".", ",");
 }
 
-// Valor aproximado em pesos argentinos, arredondado para centenas: "≈ ARS 13.200".
+// Valor aproximado em pesos argentinos, arredondado para centenas: "≈ ARS 11.300".
 // O câmbio vem do checkout da Hotmart visto da Argentina (CONFIG.pesosPorDolar).
 export function formatearPesos(n, cambio) {
   if (!(cambio > 0)) return "";
