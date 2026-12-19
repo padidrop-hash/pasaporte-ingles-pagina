@@ -20,6 +20,7 @@
 <header class="barra">
   <span class="marca">Pasaporte <span>al Inglés</span></span>
   <a class="barra__cta" href="#oferta">Ver qué incluye</a>
+  <p class="cronometro" id="cronometro" aria-live="off"><span class="cronometro__texto">La oferta termina en</span> <b data-cronometro>3:00:00</b></p>
 </header>
 
 <main>
@@ -181,12 +182,12 @@
 <section class="oferta" id="oferta">
   <h2>Elegí tu Pasaporte. Un solo pago.</h2>
   <p class="oferta__sub">Te llega al mail y lo imprimís hoy, las veces que quieras: hermanos y primos también.</p>
-  <p class="atajo"><b>3 planes</b> · desde <b data-precio="basico">US$ 3,90</b></p>
+  <p class="atajo"><b>3 planes</b> · desde <s data-precio-ancora="basico">US$ 7,80</s> <b data-precio="basico">US$ 3,90</b></p>
   <div class="planes">
     <article class="plan plan--destacado" id="plan-todo">
       <p class="plan__etiqueta">El que más conviene</p>
       <h3>Todo incluido</h3>
-      <p class="plan__precio" data-precio="todo">US$ 9,90</p>
+      <p class="plan__precio"><s data-precio-ancora="todo">US$ 19,80</s><span data-precio="todo">US$ 9,90</span></p>
       <p class="plan__total"><span data-total="todo">unos&nbsp;$&nbsp;23.400</span> en total, con impuestos</p>
       <ul class="plan__lista">
         <li><b>40 aventuras:</b> las 20 y la Temporada 2, con 120 palabras más</li>
@@ -202,7 +203,7 @@
     </article>
     <article class="plan" id="plan-completo">
       <h3>Completo</h3>
-      <p class="plan__precio" data-precio="completo">US$ 5,90</p>
+      <p class="plan__precio"><s data-precio-ancora="completo">US$ 11,80</s><span data-precio="completo">US$ 5,90</span></p>
       <p class="plan__total"><span data-total="completo">unos&nbsp;$&nbsp;14.000</span> en total, con impuestos</p>
       <ul class="plan__lista">
         <li>20 aventuras para colorear y jugar (40 hojas)</li>
@@ -222,7 +223,7 @@
     </article>
     <article class="plan" id="plan-basico">
       <h3>Solo las aventuras</h3>
-      <p class="plan__precio" data-precio="basico">US$ 3,90</p>
+      <p class="plan__precio"><s data-precio-ancora="basico">US$ 7,80</s><span data-precio="basico">US$ 3,90</span></p>
       <p class="plan__total"><span data-total="basico">unos&nbsp;$&nbsp;9.200</span> en total, con impuestos</p>
       <ul class="plan__lista">
         <li>20 aventuras para colorear y jugar (40 hojas)</li>
@@ -376,7 +377,7 @@
   <div class="salida__caja" data-salida-variante="precio" hidden>
     <p class="salida__k">Antes de irte</p>
     <h2 id="salida-titulo-precio">¿Te frena <mark>el precio</mark>?</h2>
-    <p>Las 20 aventuras para colorear con sus audios, sin los bonos, por <strong data-precio="salida">US$ 3,90</strong> (<span data-total="salida">unos&nbsp;$&nbsp;9.200</span> en total, con impuestos).</p>
+    <p>Las 20 aventuras para colorear con sus audios, sin los bonos, por <s data-precio-ancora="salida">US$ 7,80</s> <strong data-precio="salida">US$ 3,90</strong> (<span data-total="salida">unos&nbsp;$&nbsp;9.200</span> en total, con impuestos).</p>
     <p class="salida__letra">Pago único en pesos · el total ya incluye los impuestos de Argentina (IVA e IIBB) · garantía de 7 días</p>
     <a class="boton boton--grande" data-checkout data-plan="salida" href="#oferta">Quiero las 20 aventuras</a>
     <button type="button" class="enlace" data-salida-salir>No, gracias. Salir</button>

@@ -6,6 +6,7 @@ import { idsMeta, crearEnviador } from "./servidor.js";
 import { activarClarity, inyectarScriptClarity } from "./clarity.js";
 import { iniciarAudios } from "./audio.js";
 import { instalarSalida, salidaConPrecio } from "./salida.js";
+import { iniciarCronometro } from "./cronometro.js";
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
@@ -19,6 +20,11 @@ for (const el of $$("[data-total]")) {
   const plan = el.dataset.total;
   const texto = plan in CONFIG.precios ? formatearTotal(CONFIG.precios[plan], CONFIG.pesosPorDolar, CONFIG.impuestosAR) : "";
   if (texto) el.textContent = texto;
+}
+// Preço áncora: el doble del plan, tachado (decisión del dueño 19/12/2026).
+for (const el of $$("[data-precio-ancora]")) {
+  const plan = el.dataset.precioAncora;
+  if (plan in CONFIG.precios) el.textContent = formatearPrecio(Math.round(CONFIG.precios[plan] * 200) / 100);
 }
 for (const el of $$("[data-extra]")) {
   const item = el.dataset.extra;
@@ -79,6 +85,17 @@ for (const a of $$("[data-muestra]")) {
   a.addEventListener("click", () => pixel.track("Lead", { content_name: "Dia 1 gratis" }));
 }
 
+
+// Oferta con fin: cronómetro de 3 horas por visitante. Cuando llega a 0, los botones de compra se apagan.
+function cerrarOferta() {
+  for (const a of $$("[data-checkout]")) {
+    a.removeAttribute("href");
+    a.classList.add("boton--cerrada");
+  }
+}
+let almacenLocal = null;
+try { almacenLocal = window.localStorage; } catch { /* Safari privado y afines */ }
+iniciarCronometro({ ahora: () => Date.now(), almacen: almacenLocal, raiz: document, alTerminar: cerrarOferta });
 
 iniciarAudios(document, () => new Audio());
 
