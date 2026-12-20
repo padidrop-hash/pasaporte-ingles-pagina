@@ -86,16 +86,11 @@ for (const a of $$("[data-muestra]")) {
 }
 
 
-// Oferta con fin: cronómetro de 3 horas por visitante. Cuando llega a 0, los botones de compra se apagan.
-function cerrarOferta() {
-  for (const a of $$("[data-checkout]")) {
-    a.removeAttribute("href");
-    a.classList.add("boton--cerrada");
-  }
-}
+// Cronómetro de la oferta: 3 horas por visitante; al zerar se prolonga por más 10 horas y sigue
+// contando. Los botones de compra nunca se desactivan (decisión del dueño, 19/12/2026).
 let almacenLocal = null;
 try { almacenLocal = window.localStorage; } catch { /* Safari privado y afines */ }
-iniciarCronometro({ ahora: () => Date.now(), almacen: almacenLocal, raiz: document, alTerminar: cerrarOferta });
+iniciarCronometro({ ahora: () => Date.now(), almacen: almacenLocal, raiz: document });
 
 iniciarAudios(document, () => new Audio());
 
